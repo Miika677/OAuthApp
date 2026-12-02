@@ -26,6 +26,7 @@ function App() {
     const fetchWord = async () => {
       const data = await getRequest("/word");
 
+      //Or check here is for HTTP or network error
       const errorCode = data?.detail?.error_code || data?.error_code;
 
       if (errorCode) {
