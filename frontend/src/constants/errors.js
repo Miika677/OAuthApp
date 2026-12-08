@@ -6,6 +6,7 @@ export const ERROR_CODES = {
   NO_COMMENTS: " NO_COMMENTS",
   NETWORK_ERROR: "NETWORK_ERROR",
   UNKNOWN_ERROR: "UNKNOWN_ERROR",
+  ADMIN_REQUIRED: "ADMIN_REQUIRED"
 };
 
 //ERROR_MESSAGES: For frontend only
@@ -16,4 +17,5 @@ export const ERROR_MESSAGES = {
   NO_COMMENTS: "No comments found",
   NETWORK_ERROR: "Network error",
   UNKNOWN_ERROR: "Something went wrong.",
+  ADMIN_REQUIRED: "Administrator level access is required"
 };
