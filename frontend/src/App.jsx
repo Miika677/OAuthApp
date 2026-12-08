@@ -10,6 +10,7 @@ import DefaultPage from './pages/DefaultPage.jsx'
 import Login from './pages/Login.jsx'
 import SubmitWord from './pages/SubmitWord'
 import Submissions from './pages/Submissions.jsx'
+import AdminPage from './pages/AdminPage.jsx'
 
 function App() {
   const location = useLocation();
@@ -21,6 +22,7 @@ function App() {
   const [refreshWord, setRefreshWord] = useState(0);
 
   const [user, setUser] = useState(null);
+  const [userLoaded, setUserLoaded] = useState(false);
 
   useEffect(()=> {
     const fetchWord = async () => {
@@ -47,6 +49,7 @@ function App() {
       const data = await getRequest("/me");
       if (data != null) {
         setUser({id: data.id, username: data.username, avatar: data.avatar, provider: data.provider});
+        setUserLoaded(true);
       }
     }
 
@@ -115,6 +118,7 @@ function App() {
               <Route path="/word" element={<SubmitWord triggerRefresh={()=> setRefreshWord(r => r + 1)}/>}></Route>
               <Route path="/submissions" element={<Submissions/>} />
               <Route path="/guestbook" element={<GuestBook currentUser={user}/>} />
+              <Route path="/admin" element={<AdminPage user={user} userLoaded={userLoaded}/>} />
             </Routes>
           </div>
 
