@@ -9,6 +9,15 @@ class OrmBaseModel(BaseModel):
 class WordOut(OrmBaseModel):
     word: str
 
+class WordOutAdmin(OrmBaseModel):
+    id: int
+    word: str
+    votes_total: int
+    latest_vote: datetime
+    first_submitted_user_id: int
+    has_been_wotd: bool
+    marked_for_deletion: bool
+
 class WordIn(OrmBaseModel):
     word : str
 
