@@ -11,6 +11,7 @@ class Word(Base):
     latest_vote = Column(DateTime(timezone=True))
     first_submitted_user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     has_been_wotd = Column(Boolean, default=False,  nullable=False)
+    marked_for_deletion = Column(Boolean, default=False, nullable=False)
 
 class User(Base):
     __tablename__ = "users"
