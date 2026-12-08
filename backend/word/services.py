@@ -8,7 +8,7 @@ from backend.db.db_models import Word, Vote, User
 
 
 def get_word_service(db: Session):
-    return db.query(Word).order_by(desc(Word.votes_total)).first()
+    return db.query(Word).filter(Word.marked_for_deletion.is_(False)).order_by(desc(Word.votes_total)).first()
 
 def get_all_words_service(db: Session):
     return db.query(Word).order_by(desc(Word.votes_total)).all()
