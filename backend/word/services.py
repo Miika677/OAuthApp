@@ -10,6 +10,9 @@ from backend.db.db_models import Word, Vote, User
 def get_word_service(db: Session):
     return db.query(Word).order_by(desc(Word.votes_total)).first()
 
+def get_all_words_service(db: Session):
+    return db.query(Word).order_by(desc(Word.votes_total)).all()
+
 def create_word_service(input : str, id_from_token : int, db: Session):
 
     exists_word = db.query(Word).filter(Word.word == input.strip().capitalize()).first()
