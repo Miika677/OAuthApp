@@ -1,7 +1,11 @@
 name: Moderate Words
 
 on:
-  workflow_dispatch: # Allows manual runs from the GitHub Actions tab
+  workflow_dispatch:
+
+  #CRON JOB: RUN EVERY DAY AT 8AM
+  #schedule:
+  #  - cron: '0 8 * * *'
   
 jobs:
   moderate:
